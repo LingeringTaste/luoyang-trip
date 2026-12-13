@@ -1,0 +1,1056 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="theme-color" content="#F2F2F7" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)" />
+  <title>洛阳元旦 3 日游 · 7 人出行方案</title>
+  <style>
+    :root {
+      --bg: #F2F2F7;
+      --card: #FFFFFF;
+      --card-elevated: rgba(255, 255, 255, 0.82);
+      --text: #000000;
+      --text-secondary: #3C3C4399;
+      --text-tertiary: #3C3C4355;
+      --separator: rgba(60, 60, 67, 0.12);
+      --fill: rgba(120, 120, 128, 0.12);
+      --fill-strong: rgba(120, 120, 128, 0.2);
+      --blue: #007AFF;
+      --blue-bg: rgba(0, 122, 255, 0.12);
+      --green: #34C759;
+      --green-bg: rgba(52, 199, 89, 0.14);
+      --orange: #FF9500;
+      --orange-bg: rgba(255, 149, 0, 0.14);
+      --purple: #AF52DE;
+      --purple-bg: rgba(175, 82, 222, 0.14);
+      --red: #FF3B30;
+      --red-bg: rgba(255, 59, 48, 0.12);
+      --teal: #30B0C7;
+      --teal-bg: rgba(48, 176, 199, 0.14);
+      --radius-lg: 16px;
+      --radius-md: 12px;
+      --radius-sm: 10px;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #000000;
+        --card: #1C1C1E;
+        --card-elevated: rgba(28, 28, 30, 0.82);
+        --text: #FFFFFF;
+        --text-secondary: rgba(235, 235, 245, 0.62);
+        --text-tertiary: rgba(235, 235, 245, 0.35);
+        --separator: rgba(84, 84, 88, 0.45);
+        --fill: rgba(120, 120, 128, 0.28);
+        --fill-strong: rgba(120, 120, 128, 0.4);
+        --blue: #0A84FF;
+        --blue-bg: rgba(10, 132, 255, 0.2);
+        --green: #30D158;
+        --green-bg: rgba(48, 209, 88, 0.2);
+        --orange: #FF9F0A;
+        --orange-bg: rgba(255, 159, 10, 0.2);
+        --purple: #BF5AF2;
+        --purple-bg: rgba(191, 90, 242, 0.2);
+        --red: #FF453A;
+        --red-bg: rgba(255, 69, 58, 0.2);
+        --teal: #40C8E0;
+        --teal-bg: rgba(64, 200, 224, 0.2);
+      }
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", "Hiragino Sans GB", "Helvetica Neue", sans-serif;
+      font-size: 15px;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Sticky iOS Translucent Nav */
+    .nav-bar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: var(--card-elevated);
+      backdrop-filter: saturate(180%) blur(20px);
+      -webkit-backdrop-filter: saturate(180%) blur(20px);
+      border-bottom: 0.5px solid var(--separator);
+      padding-top: env(safe-area-inset-top);
+    }
+
+    .nav-inner {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 12px 16px 10px;
+    }
+
+    .nav-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 10px;
+    }
+
+    .nav-title {
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin: 0;
+    }
+
+    .nav-subtitle {
+      font-size: 12px;
+      color: var(--text-secondary);
+      margin-top: 2px;
+    }
+
+    .share-btn {
+      appearance: none;
+      border: none;
+      background: var(--blue-bg);
+      color: var(--blue);
+      font-size: 13px;
+      font-weight: 600;
+      padding: 7px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+      white-space: nowrap;
+      min-height: 34px;
+    }
+    .share-btn:active { opacity: 0.7; }
+
+    /* iOS Segmented Control */
+    .segmented {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      background: var(--fill);
+      padding: 2px;
+      border-radius: 9px;
+      gap: 2px;
+    }
+
+    .seg-btn {
+      appearance: none;
+      border: none;
+      background: transparent;
+      color: var(--text);
+      font-size: 13px;
+      font-weight: 600;
+      padding: 7px 6px;
+      border-radius: 7px;
+      cursor: pointer;
+      transition: background 0.18s ease, box-shadow 0.18s ease;
+      min-height: 32px;
+    }
+
+    .seg-btn.active {
+      background: var(--card);
+      box-shadow: 0 1px 3px rgba(0,0,0,0.12), 0 1px 1px rgba(0,0,0,0.06);
+    }
+
+    /* Main container */
+    .container {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 16px 16px calc(32px + env(safe-area-inset-bottom));
+    }
+
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; }
+
+    /* Hero summary metrics */
+    .metrics-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    .metric-card {
+      background: var(--card);
+      border-radius: var(--radius-md);
+      padding: 10px 8px;
+      text-align: center;
+    }
+
+    .metric-val {
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .metric-label {
+      font-size: 11px;
+      color: var(--text-secondary);
+      margin-top: 2px;
+    }
+
+    /* Callout alert */
+    .callout {
+      background: var(--orange-bg);
+      border-radius: var(--radius-md);
+      padding: 12px 14px;
+      margin-bottom: 16px;
+      font-size: 13.5px;
+      color: var(--text);
+    }
+    .callout-title {
+      font-weight: 700;
+      color: var(--orange);
+      margin-bottom: 4px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    /* Section Header */
+    .section-header {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      text-transform: uppercase;
+      letter-spacing: 0.02em;
+      margin: 20px 4px 8px;
+    }
+
+    /* iOS Inset Grouped Card */
+    .card {
+      background: var(--card);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      margin-bottom: 14px;
+    }
+
+    .card-pad {
+      padding: 16px;
+    }
+
+    /* Day header */
+    .day-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 16px 10px;
+      border-bottom: 0.5px solid var(--separator);
+    }
+
+    .day-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 16px;
+      font-weight: 700;
+    }
+
+    .pill {
+      display: inline-block;
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 3px 8px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+    .pill-blue { background: var(--blue-bg); color: var(--blue); }
+    .pill-green { background: var(--green-bg); color: var(--green); }
+    .pill-orange { background: var(--orange-bg); color: var(--orange); }
+    .pill-purple { background: var(--purple-bg); color: var(--purple); }
+    .pill-red { background: var(--red-bg); color: var(--red); }
+    .pill-teal { background: var(--teal-bg); color: var(--teal); }
+
+    /* Timeline */
+    .timeline {
+      padding: 12px 16px 16px;
+    }
+
+    .tl-item {
+      position: relative;
+      padding-left: 20px;
+      padding-bottom: 14px;
+    }
+    .tl-item:last-child { padding-bottom: 0; }
+    .tl-item::before {
+      content: "";
+      position: absolute;
+      left: 5px;
+      top: 7px;
+      bottom: -5px;
+      width: 1.5px;
+      background: var(--separator);
+    }
+    .tl-item:last-child::before { display: none; }
+    .tl-dot {
+      position: absolute;
+      left: 1px;
+      top: 6px;
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--blue);
+    }
+    .tl-dot.orange { background: var(--orange); }
+    .tl-dot.purple { background: var(--purple); }
+    .tl-dot.green { background: var(--green); }
+
+    .tl-time {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      margin-bottom: 2px;
+    }
+    .tl-title {
+      font-size: 15px;
+      font-weight: 600;
+      margin-bottom: 3px;
+    }
+    .tl-desc {
+      font-size: 13.5px;
+      color: var(--text-secondary);
+    }
+
+    /* Split group grid */
+    .split-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 8px;
+    }
+    @media (max-width: 520px) {
+      .split-grid { grid-template-columns: 1fr; }
+    }
+
+    .split-box {
+      background: var(--bg);
+      border-radius: var(--radius-md);
+      padding: 10px 12px;
+    }
+    .split-head {
+      font-size: 12.5px;
+      font-weight: 700;
+      margin-bottom: 4px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+    .split-body {
+      font-size: 13px;
+      color: var(--text-secondary);
+      line-height: 1.45;
+    }
+
+    /* Hotel Cards */
+    .hotel-card {
+      background: var(--card);
+      border-radius: var(--radius-lg);
+      padding: 16px;
+      margin-bottom: 14px;
+    }
+
+    .hotel-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 8px;
+    }
+
+    .hotel-name {
+      font-size: 17px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      margin: 0;
+    }
+
+    .hotel-meta {
+      font-size: 12.5px;
+      color: var(--text-secondary);
+      margin-top: 3px;
+    }
+
+    .rating-box {
+      background: var(--blue-bg);
+      color: var(--blue);
+      font-weight: 700;
+      font-size: 14px;
+      padding: 4px 9px;
+      border-radius: 10px;
+      white-space: nowrap;
+      text-align: center;
+    }
+
+    .price-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 8px;
+      background: var(--bg);
+      border-radius: var(--radius-sm);
+      padding: 10px 12px;
+      margin: 10px 0;
+    }
+
+    .price-main {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--red);
+    }
+
+    .price-note {
+      font-size: 12.5px;
+      color: var(--text-secondary);
+    }
+
+    .info-list {
+      margin: 10px 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .info-list li {
+      font-size: 13.5px;
+      padding: 5px 0;
+      border-bottom: 0.5px solid var(--separator);
+      display: flex;
+      gap: 8px;
+    }
+    .info-list li:last-child { border-bottom: none; }
+    .info-k {
+      color: var(--text-secondary);
+      min-width: 68px;
+      flex-shrink: 0;
+      font-weight: 500;
+    }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin: 10px 0 12px;
+    }
+
+    .tag {
+      font-size: 12px;
+      background: var(--fill);
+      color: var(--text);
+      padding: 4px 9px;
+      border-radius: 8px;
+    }
+
+    .ota-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .ota-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 40px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: opacity 0.15s ease;
+    }
+    .ota-btn:active { opacity: 0.7; }
+    .ota-ctrip { background: var(--blue); color: #FFFFFF; }
+    .ota-qunar { background: var(--teal-bg); color: var(--teal); }
+    .ota-fliggy { background: var(--orange-bg); color: var(--orange); }
+
+    /* Filter chips */
+    .filter-row {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+      margin-bottom: 12px;
+      -webkit-overflow-scrolling: touch;
+    }
+    .chip {
+      appearance: none;
+      border: none;
+      background: var(--card);
+      color: var(--text-secondary);
+      font-size: 13px;
+      font-weight: 600;
+      padding: 7px 14px;
+      border-radius: 999px;
+      cursor: pointer;
+      white-space: nowrap;
+      min-height: 34px;
+    }
+    .chip.active {
+      background: var(--blue);
+      color: #FFFFFF;
+    }
+
+    /* Comparison table */
+    .table-wrap {
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+      min-width: 520px;
+    }
+    th, td {
+      text-align: left;
+      padding: 10px 10px;
+      border-bottom: 0.5px solid var(--separator);
+    }
+    th {
+      color: var(--text-secondary);
+      font-weight: 600;
+      font-size: 12px;
+      background: var(--bg);
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: calc(28px + env(safe-area-inset-bottom));
+      transform: translateX(-50%) translateY(20px);
+      background: rgba(28, 28, 30, 0.92);
+      color: #FFFFFF;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 13.5px;
+      font-weight: 500;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      z-index: 100;
+      white-space: nowrap;
+    }
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    .footnote {
+      font-size: 12px;
+      color: var(--text-secondary);
+      text-align: center;
+      margin-top: 18px;
+      line-height: 1.6;
+    }
+  </style>
+</head>
+<body>
+
+  <header class="nav-bar">
+    <div class="nav-inner">
+      <div class="nav-top">
+        <div>
+          <h1 class="nav-title">洛阳元旦 3 日游</h1>
+          <div class="nav-subtitle">12.31 晚 – 1.3 上午 · 7 人（3 对情侣 + 1 人）</div>
+        </div>
+        <button class="share-btn" onclick="copyWechatSummary()">复制群聊版</button>
+      </div>
+      <div class="segmented" role="tablist">
+        <button class="seg-btn active" data-tab="plan" role="tab">行程动线</button>
+        <button class="seg-btn" data-tab="hotels" role="tab">住宿方案 (4)</button>
+        <button class="seg-btn" data-tab="groups" role="tab">分组 & 提醒</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <!-- TAB 1: 行程动线 -->
+    <section id="tab-plan" class="tab-panel active">
+      <div class="metrics-grid">
+        <div class="metric-card">
+          <div class="metric-val">7 人</div>
+          <div class="metric-label">4 间房配置</div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-val">3 晚</div>
+          <div class="metric-label">12.31–1.3</div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-val">2.2h</div>
+          <div class="metric-label">伏牛山单程</div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-val">22:00</div>
+          <div class="metric-label">洛邑停入园</div>
+        </div>
+      </div>
+
+      <div class="callout">
+        <div class="callout-title">⏱ 关键节奏结论</div>
+        汉服妆造放 <b>1 月 1 日傍晚</b>（滑雪组 14:00–14:30 撤离回城即可赶上洛邑古城夜景 + 灯光秀）；<b>KTV 推到 1 月 2 日晚上</b>，接在剧本杀 + 晚饭之后最顺，不用赶卸妆，次日还能睡懒觉返程。
+      </div>
+
+      <!-- Day 0 -->
+      <div class="card">
+        <div class="day-head">
+          <div class="day-badge">12.31 周四晚 · 集合跨年</div>
+          <span class="pill pill-purple">全员 7 人</span>
+        </div>
+        <div class="timeline">
+          <div class="tl-item">
+            <div class="tl-dot purple"></div>
+            <div class="tl-time">晚饭后出发</div>
+            <div class="tl-title">抵达洛阳办理入住</div>
+            <div class="tl-desc">建议住洛龙区（龙门站/新区），停车方便、次日去伏牛山顺路且不堵车。</div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-dot purple"></div>
+            <div class="tl-time">21:30 – 跨年</div>
+            <div class="tl-title">套房客厅 / 院子打牌聊天</div>
+            <div class="tl-desc">跨年夜早点聊完睡，给 1 号早起滑雪留体力。</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Day 1 -->
+      <div class="card">
+        <div class="day-head">
+          <div class="day-badge">1.1 周五 · 滑雪 + 汉服夜景</div>
+          <span class="pill pill-blue">白天分三线 · 晚合流</span>
+        </div>
+        <div class="timeline">
+          <div class="tl-item">
+            <div class="tl-dot"></div>
+            <div class="tl-time">08:00 – 16:30 · 白天分头玩</div>
+            <div class="tl-title">伏牛山滑雪 vs 市区自由逛</div>
+            <div class="split-grid">
+              <div class="split-box">
+                <div class="split-head"><span>🎿 滑雪组（4人）</span><span class="pill pill-blue">早出发</span></div>
+                <div class="split-body">
+                  08:00 走洛栾高速出发（车程 2–2.5h）→ 10:30 开滑 → <b>最晚 14:00–14:30 撤离</b>，16:30–17:00 回到市区。
+                </div>
+              </div>
+              <div class="split-box">
+                <div class="split-head"><span>🛍 市区组（弯弯 + 靳宏夫妇）</span><span class="pill pill-green">轻松逛</span></div>
+                <div class="split-body">
+                  上午一起进市区吃逛，后面<b>弯弯可与靳宏夫妇分开自行逛</b>（洛阳博物馆 / 西工小街 / 喝咖啡）。16:00 左右可提前到洛邑古城周边约好汉服妆造号。
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="tl-item">
+            <div class="tl-dot orange"></div>
+            <div class="tl-time">17:30 – 19:30</div>
+            <div class="tl-title">全员汇合 · 简餐 + 汉服妆造</div>
+            <div class="tl-desc">滑雪组回来稍微冲个澡/整理，直接去洛邑古城周边做妆造（旺季约 1.5h，建议提前预约减少排队）。</div>
+          </div>
+
+          <div class="tl-item">
+            <div class="tl-dot orange"></div>
+            <div class="tl-time">19:30 – 21:45</div>
+            <div class="tl-title">洛邑古城夜景拍照 + 灯光秀 + 老城夜宵</div>
+            <div class="tl-desc">文峰塔灯光秀 19:30 / 20:00 / 20:30 / 21:00 每半小时一场（22:00 停止入园）。拍完顺路逛老城十字街吃夜宵，卸妆回酒店休息，<b>不硬塞 KTV</b>。</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Day 2 -->
+      <div class="card">
+        <div class="day-head">
+          <div class="day-badge">1.2 周六 · 景点分线 + 剧本杀 + KTV</div>
+          <span class="pill pill-green">体力最舒服</span>
+        </div>
+        <div class="timeline">
+          <div class="tl-item">
+            <div class="tl-dot green"></div>
+            <div class="tl-time">08:30 – 12:00 · 上午分两组</div>
+            <div class="tl-title">龙门石窟 vs 白马寺</div>
+            <div class="split-grid">
+              <div class="split-box">
+                <div class="split-head"><span>🗿 龙门石窟组（你 + 弯弯）</span><span class="pill pill-teal">距酒店 10min</span></div>
+                <div class="split-body">
+                  建议 8:30 前入园避开旅游团高峰，走西山石窟精华段 → 东山看全景，约 3 小时逛完很从容。
+                </div>
+              </div>
+              <div class="split-box">
+                <div class="split-head"><span>🛕 白马寺组（其余 5 人）</span><span class="pill pill-orange">需早起</span></div>
+                <div class="split-body">
+                  元旦白马寺人极多，建议 8:00 前出发抢第一波入园，重点看国际佛殿苑拍照，中午前撤回。
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="tl-item">
+            <div class="tl-dot"></div>
+            <div class="tl-time">12:00 – 14:30</div>
+            <div class="tl-title">全员午饭 + 回酒店补觉</div>
+            <div class="tl-desc">吃顿地道洛阳水席/豫菜，回房补觉 1–1.5 小时，给下午剧本杀和晚上唱歌回血。</div>
+          </div>
+
+          <div class="tl-item">
+            <div class="tl-dot purple"></div>
+            <div class="tl-time">15:00 – 19:30（视本长可能到 20:30）</div>
+            <div class="tl-title">7 人剧本杀</div>
+            <div class="tl-desc">正好 7 人本好组局，提前订好口碑店和 DM；打完哪怕偏晚，后面直接无缝衔接晚饭。</div>
+          </div>
+
+          <div class="tl-item">
+            <div class="tl-dot orange"></div>
+            <div class="tl-time">20:30 – 深夜</div>
+            <div class="tl-title">聚餐 + KTV 唱歌</div>
+            <div class="tl-desc">剧本杀完直接吃顿热乎的（涮肉/烧烤/火锅）再去唱歌，不用考虑妆造和卸妆，尽兴收尾。</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Day 3 -->
+      <div class="card">
+        <div class="day-head">
+          <div class="day-badge">1.3 周日上午 · 喝汤返程</div>
+          <span class="pill pill-blue">自然醒</span>
+        </div>
+        <div class="timeline">
+          <div class="tl-item">
+            <div class="tl-dot green"></div>
+            <div class="tl-time">09:30 – 11:30</div>
+            <div class="tl-title">睡懒觉 · 牛肉汤/豆腐汤 · 退房返程</div>
+            <div class="tl-desc">睡到自然醒，喝碗洛阳早汤，12:00 前退房轻松返程。</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: 住宿方案 -->
+    <section id="tab-hotels" class="tab-panel">
+      <div class="filter-row">
+        <button class="chip active" data-filter="all">全部 4 家</button>
+        <button class="chip" data-filter="hotel">高端酒店大套间 (2)</button>
+        <button class="chip" data-filter="homestay">品质民宿/包院 (2)</button>
+      </div>
+
+      <!-- Hotel 1 -->
+      <article class="hotel-card" data-type="hotel">
+        <div class="hotel-top">
+          <div>
+            <span class="pill pill-blue" style="margin-bottom:6px;">首选 · 酒店内 4 房私汤独栋</span>
+            <h2 class="hotel-name">洛阳华茂春松酒店</h2>
+            <div class="hotel-meta">洛龙区 · 龙门高铁站 1.2km · 龙门石窟 5.1km（大河荟旁）</div>
+          </div>
+          <div class="rating-box">4.7<div style="font-size:10px;font-weight:500;">2677评</div></div>
+        </div>
+
+        <div class="price-row">
+          <span class="price-main">日常 ¥450–650/间 · 元旦约 ¥700–1000+/间</span>
+          <span class="price-note">4房独栋四合院按整栋实时定价（紧俏建议先查房态）</span>
+        </div>
+
+        <ul class="info-list">
+          <li><span class="info-k">推荐房型</span><span><b>青山外·小隐·四合院（4房4厅私汤独栋，4张大床）</b>，正好 3 对情侣 + 1 人；若售罄可订 98㎡ 一室一厅大套房 + 3 间同层大床房。</span></li>
+          <li><span class="info-k">核心优势</span><span>既有独栋院子/大客厅方便打牌聊天，又保留高端设计师酒店的床品、卫生与服务。</span></li>
+          <li><span class="info-k">出行距离</span><span>去龙门石窟打车 10 分钟；上洛栾高速去伏牛山滑雪很顺路。</span></li>
+        </ul>
+
+        <div class="tags">
+          <span class="tag">♨️ 独栋私汤</span>
+          <span class="tag">🛏 金可儿床垫</span>
+          <span class="tag">🍳 丰盛自助早</span>
+          <span class="tag">🥣 夜间银耳汤</span>
+          <span class="tag">🚗 免费停车</span>
+          <span class="tag">🚐 免费接送站</span>
+        </div>
+
+        <div class="ota-row">
+          <a class="ota-btn ota-ctrip" href="https://m.ctrip.com/html5/hotel/hoteldetail/117932735.html" target="_blank" rel="noopener">携程直达</a>
+          <a class="ota-btn ota-qunar" href="https://hotel.qunar.com/cn/luoyang/?q=%E6%B4%9B%E9%98%B3%E5%8D%8E%E8%8C%82%E6%98%A5%E6%9D%BE%E9%85%92%E5%BA%97" target="_blank" rel="noopener">去哪儿查价</a>
+          <a class="ota-btn ota-fliggy" href="https://h5.m.taobao.com/trip/hotel/searchlist/index.html?keyword=%E6%B4%9B%E9%98%B3%E5%8D%8E%E8%8C%82%E6%98%A5%E6%9D%BE%E9%85%92%E5%BA%97" target="_blank" rel="noopener">飞猪查价</a>
+        </div>
+      </article>
+
+      <!-- Hotel 2 -->
+      <article class="hotel-card" data-type="hotel">
+        <div class="hotel-top">
+          <div>
+            <span class="pill pill-teal" style="margin-bottom:6px;">稳妥五星 · 园林度假 + 98/150㎡套房</span>
+            <h2 class="hotel-name">洛阳伊水大酒店</h2>
+            <div class="hotel-meta">洛龙区 · 伊水东路与龙顾路交叉口 · 紧邻龙门石窟</div>
+          </div>
+          <div class="rating-box">4.8<div style="font-size:10px;font-weight:500;">环境4.9</div></div>
+        </div>
+
+        <div class="price-row">
+          <span class="price-main">日常 ¥450–700/间 · 98㎡二居室约 ¥1000–1600</span>
+          <span class="price-note">元旦价格随房态浮动，建议 1 间大套房 + 2~3 间同层大床房</span>
+        </div>
+
+        <ul class="info-list">
+          <li><span class="info-k">推荐房型</span><span><b>98㎡ 家庭套房 C（二居室+2张特大床）</b>或 <b>150㎡ 行政套房（超大露台客厅）</b>，搭配同层豪华大床房，晚上全员在套房客厅打牌。</span></li>
+          <li><span class="info-k">核心优势</span><span>8.5 万㎡园林式五星，房间宽敞（基础房即 43–51㎡），全屋新风+智能客控，体验非常稳。</span></li>
+          <li><span class="info-k">出行距离</span><span>紧邻龙门石窟，2 号上午你和弯弯出门几分钟就到；停车位充足免费。</span></li>
+        </ul>
+
+        <div class="tags">
+          <span class="tag">🏊 恒温室内泳池</span>
+          <span class="tag">🎱 台球/乒乓球室</span>
+          <span class="tag">🍜 早餐含牛肉/胡辣汤</span>
+          <span class="tag">🛁 独立浴缸</span>
+          <span class="tag">🚗 免费大停车场</span>
+          <span class="tag">🌿 园林景观</span>
+        </div>
+
+        <div class="ota-row">
+          <a class="ota-btn ota-ctrip" href="https://m.ctrip.com/html5/hotel/hoteldetail/116858438.html" target="_blank" rel="noopener">携程直达</a>
+          <a class="ota-btn ota-qunar" href="https://hotel.qunar.com/cn/luoyang/?q=%E6%B4%9B%E9%98%B3%E4%BC%8A%E6%B0%B4%E5%A4%A7%E9%85%92%E5%BA%97" target="_blank" rel="noopener">去哪儿查价</a>
+          <a class="ota-btn ota-fliggy" href="https://h5.m.taobao.com/trip/hotel/searchlist/index.html?keyword=%E6%B4%9B%E9%98%B3%E4%BC%8A%E6%B0%B4%E5%A4%A7%E9%85%92%E5%BA%97" target="_blank" rel="noopener">飞猪查价</a>
+        </div>
+      </article>
+
+      <!-- Homestay 3 -->
+      <article class="hotel-card" data-type="homestay">
+        <div class="hotel-top">
+          <div>
+            <span class="pill pill-purple" style="margin-bottom:6px;">备选民宿 · 600㎡ 五居室独栋包院</span>
+            <h2 class="hotel-name">洛阳洛之神四合院民宿（河洛古城店）</h2>
+            <div class="hotel-meta">河洛古城 · 地铁杨湾站 · 二广高速口 · 近白马寺</div>
+          </div>
+          <div class="rating-box">高分<div style="font-size:10px;font-weight:500;">中式四合院</div></div>
+        </div>
+
+        <div class="price-row">
+          <span class="price-main">单间日常约 ¥400–800/晚 · 整院包栋实时询价</span>
+          <span class="price-note">7 人均摊性价比高，独栋不扰民</span>
+        </div>
+
+        <ul class="info-list">
+          <li><span class="info-k">推荐房型</span><span><b>600㎡ 五居室独栋四合院</b>（或 2 居 + 3 居别墅组合），7 人住得非常宽松，聚会氛围最好。</span></li>
+          <li><span class="info-k">核心优势</span><span>明清四合院中式庭院，自带<b>免费棋牌室</b>、茶室和花园，跨年夜打牌聊天极度自在。</span></li>
+          <li><span class="info-k">出行距离</span><span>紧邻高速口和地铁口，去<b>白马寺</b>非常近，走环城高速去龙门石窟也顺。</span></li>
+        </ul>
+
+        <div class="tags">
+          <span class="tag">🀄 免费棋牌室</span>
+          <span class="tag">🏮 独栋中式庭院</span>
+          <span class="tag">🍢 免费烧烤区</span>
+          <span class="tag">🚽 智能马桶</span>
+          <span class="tag">🚗 免费停车场</span>
+          <span class="tag">🛎 管家服务</span>
+        </div>
+
+        <div class="ota-row">
+          <a class="ota-btn ota-ctrip" href="https://m.ctrip.com/html5/hotel/hoteldetail/77009632.html" target="_blank" rel="noopener">携程直达</a>
+          <a class="ota-btn ota-qunar" href="https://hotel.qunar.com/cn/luoyang/?q=%E6%B4%9B%E9%98%B3%E6%B4%9B%E4%B9%8B%E7%A5%9E%E5%9B%9B%E5%90%88%E9%99%A2%E6%B0%91%E5%AE%BF" target="_blank" rel="noopener">去哪儿查价</a>
+          <a class="ota-btn ota-fliggy" href="https://h5.m.taobao.com/trip/hotel/searchlist/index.html?keyword=%E6%B4%9B%E9%98%B3%E6%B4%9B%E4%B9%8B%E7%A5%9E%E5%9B%9B%E5%90%88%E9%99%A2%E6%B0%91%E5%AE%BF" target="_blank" rel="noopener">飞猪查价</a>
+        </div>
+      </article>
+
+      <!-- Homestay 4 -->
+      <article class="hotel-card" data-type="homestay">
+        <div class="hotel-top">
+          <div>
+            <span class="pill pill-orange" style="margin-bottom:6px;">备选民宿 · 2025 新开 4.9 分私汤</span>
+            <h2 class="hotel-name">花筑奢·香山别院设计师私汤民宿</h2>
+            <div class="hotel-meta">洛龙区 · 龙门古街 2011 号 · 步行 5–10 分钟到龙门石窟</div>
+          </div>
+          <div class="rating-box">4.9<div style="font-size:10px;font-weight:500;">1344评</div></div>
+        </div>
+
+        <div class="price-row">
+          <span class="price-main">日常 ¥375–800/间 · 节假日约 ¥1200–2000+/间</span>
+          <span class="price-note">洛阳民宿榜第一梯队，节假日涨幅较大需尽早看价</span>
+        </div>
+
+        <ul class="info-list">
+          <li><span class="info-k">推荐房型</span><span>订同院 4 间（基础大床房 / 私汤庭院大床房混搭），公区有<b>免费棋牌室 + 茶室 + 咖啡厅</b>可聚会。</span></li>
+          <li><span class="info-k">核心优势</span><span>2025 年全新开业，硬件极新、口碑 4.9 分，送下午茶和伴手礼，早餐评价甚至超过不少五星酒店。</span></li>
+          <li><span class="info-k">出行距离</span><span>就在龙门古街里，2 号上午你和弯弯走路去龙门石窟检票口；带充电车位和免费接站。</span></li>
+        </ul>
+
+        <div class="tags">
+          <span class="tag">♨️ 私汤入户</span>
+          <span class="tag">🀄 免费棋牌室</span>
+          <span class="tag">🍵 免费茶室/下午茶</span>
+          <span class="tag">⚡ 免费停车+充电桩</span>
+          <span class="tag">💪 健身室</span>
+          <span class="tag">🆕 2025新开业</span>
+        </div>
+
+        <div class="ota-row">
+          <a class="ota-btn ota-ctrip" href="https://m.ctrip.com/html5/hotel/hoteldetail/127933051.html" target="_blank" rel="noopener">携程直达</a>
+          <a class="ota-btn ota-qunar" href="https://hotel.qunar.com/cn/luoyang/?q=%E8%8A%B1%E7%AD%91%E5%A5%A2%E9%A6%99%E5%B1%B1%E5%88%AB%E9%99%A2%E6%B4%9B%E9%98%B3" target="_blank" rel="noopener">去哪儿查价</a>
+          <a class="ota-btn ota-fliggy" href="https://h5.m.taobao.com/trip/hotel/searchlist/index.html?keyword=%E8%8A%B1%E7%AD%91%E5%A5%A2%E9%A6%99%E5%B1%B1%E5%88%AB%E9%99%A2%E6%B4%9B%E9%98%B3" target="_blank" rel="noopener">飞猪查价</a>
+        </div>
+      </article>
+
+      <!-- Quick comparison table -->
+      <div class="section-header">四家横向速览</div>
+      <div class="card">
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>名称</th>
+                <th>聚会空间</th>
+                <th>区位优势</th>
+                <th>亮点设施</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><b>华茂春松</b></td>
+                <td>4房4厅独栋 / 98㎡套房</td>
+                <td>龙门站+龙门石窟+高速顺</td>
+                <td>私汤、设计感、自助早</td>
+              </tr>
+              <tr>
+                <td><b>伊水大酒店</b></td>
+                <td>98/150㎡套房+相邻房</td>
+                <td>紧邻龙门石窟</td>
+                <td>恒温泳池、台球、大园林</td>
+              </tr>
+              <tr>
+                <td><b>洛之神四合院</b></td>
+                <td>600㎡ 五居整院</td>
+                <td>近白马寺+高速口</td>
+                <td>免费棋牌室、大庭院烧烤</td>
+              </tr>
+              <tr>
+                <td><b>香山别院</b></td>
+                <td>同院4间 + 公共茶室</td>
+                <td>步行到龙门石窟</td>
+                <td>2025新开、私汤、棋牌室</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: 分组 & 提醒 -->
+    <section id="tab-groups" class="tab-panel">
+      <div class="section-header">两天分线人员一览</div>
+      <div class="card card-pad">
+        <div style="font-weight:700;margin-bottom:8px;">1 月 1 日（白天分三线 → 17:30 汇合汉服夜景）</div>
+        <div class="split-grid" style="margin-bottom:14px;">
+          <div class="split-box">
+            <div class="split-head"><span>🎿 伏牛山滑雪组</span><span class="pill pill-blue">4 人</span></div>
+            <div class="split-body">你 + 其他 3 位滑雪队友。8:00 出发，14:00–14:30 撤回市区。</div>
+          </div>
+          <div class="split-box">
+            <div class="split-head"><span>☕ 市区自由组</span><span class="pill pill-green">3 人</span></div>
+            <div class="split-body">弯弯 + 靳宏夫妇。先一起进市区，之后<b>弯弯可自行分开逛</b>，傍晚 16:00–17:30 在洛邑古城汇合做妆造。</div>
+          </div>
+        </div>
+
+        <div style="font-weight:700;margin-bottom:8px;">1 月 2 日（上午分两组 → 中午汇合补觉+剧本杀+KTV）</div>
+        <div class="split-grid">
+          <div class="split-box">
+            <div class="split-head"><span>🗿 龙门石窟组</span><span class="pill pill-teal">2 人</span></div>
+            <div class="split-body">你 + 弯弯。8:30 前进园，午饭前回到酒店汇合。</div>
+          </div>
+          <div class="split-box">
+            <div class="split-head"><span>🛕 白马寺组</span><span class="pill pill-orange">5 人</span></div>
+            <div class="split-body">其余 5 位小伙伴。早起避高峰，中午回酒店汇合午饭+补觉。</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="section-header">元旦出行必看 Checklist</div>
+      <div class="card card-pad">
+        <ul class="info-list" style="margin:0;">
+          <li><span class="info-k">1. 锁房</span><span>元旦 4 居独栋和大套房极易售罄，群里选定后<b>尽早订可免费取消的房型</b>先占坑。</span></li>
+          <li><span class="info-k">2. 门票预约</span><span><b>洛邑古城</b>免费但必须提前公众号实名预约；<b>龙门石窟、白马寺、洛阳博物馆</b>（若 1 号市区逛）均需提前线上预约。</span></li>
+          <li><span class="info-k">3. 汉服妆造</span><span>1 号下午可由市区组提前踩点或线上约好 17:30 档期，避免滑雪回来排大队错过亮灯。</span></li>
+          <li><span class="info-k">4. 剧本杀/KTV</span><span>2 号下午 7 人剧本杀和晚上 KTV 包厢建议提前 3–5 天约好，元旦热门本和大包紧张。</span></li>
+          <li><span class="info-k">5. 滑雪保暖</span><span>伏牛山海拔高、气温比市区低 8–10°C，备好手套、护臀/护膝、防风面罩，换洗贴身衣物放车上方便回城换汉服。</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <div class="footnote">
+      注：价格区间基于携程/Trip.com 公开参考信息，元旦实时房价与余房请点击上方各平台按钮查看。
+    </div>
+  </main>
+
+  <div id="toast" class="toast">已复制群聊投票版，去微信粘贴即可</div>
+
+  <script>
+    // Segmented tab switch
+    const segBtns = document.querySelectorAll('.seg-btn');
+    const panels = document.querySelectorAll('.tab-panel');
+    segBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        segBtns.forEach(b => b.classList.remove('active'));
+        panels.forEach(p => p.classList.remove('active'));
+        btn.classList.add('active');
+        document.getElementById('tab-' + btn.dataset.tab).classList.add('active');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+    });
+
+    // Hotel filter chips
+    const chips = document.querySelectorAll('.chip');
+    const hotelCards = document.querySelectorAll('.hotel-card');
+    chips.forEach(chip => {
+      chip.addEventListener('click', () => {
+        chips.forEach(c => c.classList.remove('active'));
+        chip.classList.add('active');
+        const filter = chip.dataset.filter;
+        hotelCards.forEach(card => {
+          card.style.display = (filter === 'all' || card.dataset.type === filter) ? 'block' : 'none';
+        });
+      });
+    });
+
+    // Copy WeChat summary
+    function copyWechatSummary() {
+      const text = `【洛阳元旦 3 日游（7人）方案 & 住宿投票】\n` +
+        `• 12.31 晚：到洛阳入住，客厅/院子打牌跨年\n` +
+        `• 1.1 白天：滑雪组 8:00 去伏牛山（14:00-14:30撤）；弯弯和靳宏夫妇进市区后可分开自由逛\n` +
+        `• 1.1 晚上：17:30 汇合做汉服妆造 → 洛邑古城夜景灯光秀 + 老城夜宵\n` +
+        `• 1.2 上午：我和弯弯去龙门石窟，其他人早起去白马寺 → 中午汇合午饭+补觉\n` +
+        `• 1.2 下午&晚：7人剧本杀 → 聚餐 + KTV唱歌\n` +
+        `• 1.3 上午：睡懒觉喝早汤返程\n\n` +
+        `🏨 住宿 4 选 1（大家看看偏好哪家）：\n` +
+        `1）洛阳华茂春松酒店（4房4厅私汤独栋 / 大套房+相邻房，龙门站旁）\n` +
+        `2）洛阳伊水大酒店（五星园林，98/150㎡套房+相邻房，紧邻龙门石窟，带泳池台球）\n` +
+        `3）洛之神四合院民宿（600㎡五居整院，带免费棋牌室，近白马寺）\n` +
+        `4）花筑奢·香山别院（2025新开4.9分私汤民宿，带棋牌室茶室，步行到龙门石窟）\n\n` +
+        `网页详情（含携程/去哪儿/飞猪链接）：${window.location.href}`;
+
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(showToast).catch(() => fallbackCopy(text));
+      } else {
+        fallbackCopy(text);
+      }
+    }
+
+    function fallbackCopy(text) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand('copy');
+      document.body.removeChild(ta);
+      showToast();
+    }
+
+    function showToast() {
+      const t = document.getElementById('toast');
+      t.classList.add('show');
+      setTimeout(() => t.classList.remove('show'), 2200);
+    }
+  </script>
+</body>
+</html>
