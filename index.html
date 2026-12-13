@@ -11,7 +11,7 @@
     :root {
       --bg: #F2F2F7;
       --card: #FFFFFF;
-      --nav: rgba(255, 255, 255, 0.85);
+      --nav: rgba(255, 255, 255, 0.86);
       --text: #000000;
       --sub: #3C3C4399;
       --sep: rgba(60, 60, 67, 0.12);
@@ -33,7 +33,7 @@
       :root {
         --bg: #000000;
         --card: #1C1C1E;
-        --nav: rgba(28, 28, 30, 0.85);
+        --nav: rgba(28, 28, 30, 0.86);
         --text: #FFFFFF;
         --sub: rgba(235, 235, 245, 0.62);
         --sep: rgba(84, 84, 88, 0.45);
@@ -167,7 +167,6 @@
     .p-purple { background: var(--purple-bg); color: var(--purple); }
     .p-teal { background: var(--teal-bg); color: var(--teal); }
 
-    /* Compact timeline */
     .tl { padding: 12px 16px; }
     .tl-row {
       display: flex;
@@ -205,7 +204,6 @@
     }
     .box-h { font-weight: 700; margin-bottom: 3px; display: flex; justify-content: space-between; gap: 6px; }
 
-    /* Room grid */
     .rooms {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
@@ -219,7 +217,25 @@
     .room-no { font-size: 11.5px; font-weight: 600; color: var(--sub); }
     .room-who { font-size: 15px; font-weight: 700; margin-top: 2px; }
 
-    /* Hotel card */
+    .chips {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 12px;
+      overflow-x: auto;
+    }
+    .chip {
+      border: none;
+      background: var(--card);
+      color: var(--sub);
+      font-size: 13px;
+      font-weight: 600;
+      padding: 6px 13px;
+      border-radius: 999px;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .chip.active { background: var(--blue); color: #FFF; }
+
     .h-top {
       display: flex;
       justify-content: space-between;
@@ -249,12 +265,7 @@
     .price b { color: var(--red); }
 
     .kv { list-style: none; margin: 6px 0; padding: 0; }
-    .kv li {
-      display: flex;
-      gap: 8px;
-      padding: 4px 0;
-      font-size: 13.5px;
-    }
+    .kv li { display: flex; gap: 8px; padding: 4px 0; font-size: 13.5px; }
     .kv span:first-child { color: var(--sub); min-width: 56px; flex-shrink: 0; }
 
     .tags { display: flex; flex-wrap: wrap; gap: 5px; margin: 8px 0 10px; }
@@ -322,7 +333,7 @@
       </div>
       <div class="seg">
         <button class="active" data-tab="plan">行程</button>
-        <button data-tab="hotels">住宿 (4)</button>
+        <button data-tab="hotels">住宿 (6)</button>
         <button data-tab="people">人员 & 提醒</button>
       </div>
     </div>
@@ -343,7 +354,7 @@
       </div>
 
       <div class="card">
-        <div class="day-h"><span>1.1 周五 · 滑雪/市区 + 汉服夜景</span><span class="pill p-blue">白天分线</span></div>
+        <div class="day-h"><span>1.1 周五 · 滑雪/妆造逛拍 + 夜景</span><span class="pill p-blue">白天分线</span></div>
         <div class="tl">
           <div class="tl-row">
             <div class="tl-t">08:00–16:30</div>
@@ -356,20 +367,20 @@
                   <div class="muted">14:00–14:30 撤回市区</div>
                 </div>
                 <div class="box">
-                  <div class="box-h"><span>☕ 市区自由逛</span><span class="pill p-green">轻松</span></div>
+                  <div class="box-h"><span>👘 市区逛 & 白天妆造</span><span class="pill p-green">不挤晚高峰</span></div>
                   <div><b>必去：</b>弯弯、靳宏 & Mino<br><b>自选：</b>不滑雪的小伙伴</div>
-                  <div class="muted">弯弯进城后可与靳宏夫妇分开逛；16:00 可顺便约妆造号</div>
+                  <div class="muted"><b>白天就能先做汉服妆造</b>（日景+夜景一次拍齐），弯弯进城后可与靳宏夫妇分开逛</div>
                 </div>
               </div>
             </div>
           </div>
           <div class="tl-row">
             <div class="tl-t">17:30–19:30</div>
-            <div class="tl-c"><b>全员汇合 · 简餐 + 汉服妆造</b>（洛邑古城周边）。</div>
+            <div class="tl-c"><b>滑雪组回城汇合</b> · 简餐 + 补做妆造（白天未做的）。</div>
           </div>
           <div class="tl-row">
             <div class="tl-t">19:30–21:45</div>
-            <div class="tl-c"><b>洛邑古城夜景 + 灯光秀 + 老城夜宵</b><div class="muted">灯光秀每半小时一场，22:00 停止入园。拍完卸妆早休。</div></div>
+            <div class="tl-c"><b>洛邑古城夜景 + 灯光秀 + 老城夜宵</b><div class="muted">灯光秀每半小时一场，22:00 停入园，拍完早休。</div></div>
           </div>
         </div>
       </div>
@@ -421,19 +432,23 @@
 
     <!-- 住宿 -->
     <section id="tab-hotels" class="panel">
-      <div class="sec-t">以下 4 个方案均满足 7 人 / 4 间独立卧室</div>
+      <div class="chips">
+        <button class="chip active" data-f="all">全部 (6)</button>
+        <button class="chip" data-f="hotel">酒店 (3)</button>
+        <button class="chip" data-f="homestay">民宿/小院 (3)</button>
+      </div>
 
       <!-- 1. 融阙 -->
-      <article class="card pad">
+      <article class="card pad h-item" data-t="hotel">
         <div class="h-top">
           <div>
-            <span class="pill p-purple">推荐 · 2026新开 · 线上最好订</span>
+            <span class="pill p-purple">酒店 · 2026新开 · 线上最好订</span>
             <div class="h-name">洛阳融阙·希尔顿格芮精选</div>
-            <div class="h-loc">洛龙区 · 神都十三坊 · 距龙门石窟 20min</div>
+            <div class="h-loc">洛龙区神都十三坊 · 距龙门石窟 20min</div>
           </div>
           <div class="score">4.6分</div>
         </div>
-        <div class="price"><b>订法：</b>1 间双卧复式套房(85–113㎡) + 2 间同层大床房<div class="muted">凑齐 4 卧 + 独立客厅打牌，携程可直接下单</div></div>
+        <div class="price"><b>订法：</b>1 间双卧复式套房(85–113㎡) + 2 间同层大床房<div class="muted">凑齐 4 卧 + 独立大客厅打牌</div></div>
         <div class="tags">
           <span class="tag">🆕 2026新开</span>
           <span class="tag">🛁 全房浴缸+阳台</span>
@@ -441,23 +456,23 @@
           <span class="tag">🚗 免费停车</span>
         </div>
         <div class="btns">
-          <a class="btn b-ctrip" href="https://m.ctrip.com/html5/hotel/hoteldetail/133905361.html" target="_blank" rel="noopener">携程</a>
+          <a class="btn b-ctrip" href="https://m.ctrip.com/html5/hotel/hoteldetail/133905361.html" target="_blank" rel="noopener">携程直达</a>
           <a class="btn b-qunar" href="https://hotel.qunar.com/cn/luoyang/?q=%E6%B4%9B%E9%98%B3%E8%9E%8D%E9%98%99%E5%B8%8C%E5%B0%94%E9%A1%BF" target="_blank" rel="noopener">去哪儿</a>
           <a class="btn b-fliggy" href="https://h5.m.taobao.com/trip/hotel/searchlist/index.html?keyword=%E6%B4%9B%E9%98%B3%E8%9E%8D%E9%98%99%E5%B8%8C%E5%B0%94%E9%A1%BF" target="_blank" rel="noopener">飞猪</a>
         </div>
       </article>
 
       <!-- 2. 万豪 -->
-      <article class="card pad">
+      <article class="card pad h-item" data-t="hotel">
         <div class="h-top">
           <div>
-            <span class="pill p-teal">稳妥五星 · 房态最稳</span>
+            <span class="pill p-teal">酒店 · 国际五星 · 房态最稳</span>
             <div class="h-name">洛阳万豪酒店（开元湖店）</div>
             <div class="h-loc">洛龙区开元湖畔 · 去高速/龙门站/石窟都顺</div>
           </div>
           <div class="score">五星</div>
         </div>
-        <div class="price"><b>订法：</b>1 间 62㎡ 豪华套房(客厅打牌) + 3 间同层大床房<div class="muted">品控稳定、不踩雷（同区洛阳万怡预算更低）</div></div>
+        <div class="price"><b>订法：</b>1 间 62㎡ 豪华套房(客厅打牌) + 3 间同层大床房<div class="muted">品控稳定、不踩雷</div></div>
         <div class="tags">
           <span class="tag">🌊 开元湖景</span>
           <span class="tag">🛋 62㎡客卧分区</span>
@@ -465,23 +480,23 @@
           <span class="tag">🚗 免费地库</span>
         </div>
         <div class="btns">
-          <a class="btn b-ctrip" href="https://m.ctrip.com/html5/hotel/hoteldetail/121052787.html" target="_blank" rel="noopener">携程</a>
+          <a class="btn b-ctrip" href="https://m.ctrip.com/html5/hotel/hoteldetail/121052787.html" target="_blank" rel="noopener">携程直达</a>
           <a class="btn b-qunar" href="https://hotel.qunar.com/cn/luoyang/?q=%E6%B4%9B%E9%98%B3%E4%B8%87%E8%B1%AA%E9%85%92%E5%BA%97" target="_blank" rel="noopener">去哪儿</a>
           <a class="btn b-fliggy" href="https://h5.m.taobao.com/trip/hotel/searchlist/index.html?keyword=%E6%B4%9B%E9%98%B3%E4%B8%87%E8%B1%AA%E9%85%92%E5%BA%97" target="_blank" rel="noopener">飞猪</a>
         </div>
       </article>
 
       <!-- 3. 东山宾馆 -->
-      <article class="card pad">
+      <article class="card pad h-item" data-t="hotel">
         <div class="h-top">
           <div>
-            <span class="pill p-blue">4 房独栋温泉别墅 · 需电询价</span>
+            <span class="pill p-blue">酒店 · 4 房温泉独栋</span>
             <div class="h-name">洛阳东山宾馆（龙门石窟旁）</div>
             <div class="h-loc">洛龙区龙门东山 · 电瓶车直送龙门石窟</div>
           </div>
           <div class="score">9.2分</div>
         </div>
-        <div class="price"><b>房型：</b>望月楼/映月楼 350–400㎡ 独栋 4 房别墅<div class="muted">仅 4 栋，元旦需致电前台问余房和价格（单间约 ¥400–700）</div></div>
+        <div class="price"><b>房型：</b>望月楼/映月楼 350–400㎡ 独栋 4 房别墅<div class="muted">仅 4 栋，元旦需电询余房与价格（单间约 ¥400–700）</div></div>
         <div class="tags">
           <span class="tag">🏡 4房独栋</span>
           <span class="tag">♨️ 24h房间温泉</span>
@@ -489,33 +504,81 @@
           <span class="tag">🌲 园林氧吧</span>
         </div>
         <div class="btns">
+          <a class="btn b-ctrip" href="https://m.ctrip.com/html5/hotel/hoteldetail/435678.html" target="_blank" rel="noopener">携程直达</a>
           <a class="btn b-call" href="tel:037964686002">📞 致电询价</a>
-          <a class="btn b-ctrip" href="https://m.ctrip.com/html5/hotel/hoteldetail/435678.html" target="_blank" rel="noopener">携程</a>
           <a class="btn b-qunar" href="https://hotel.qunar.com/cn/luoyang/?q=%E6%B4%9B%E9%98%B3%E4%B8%9C%E5%B1%B1%E5%AE%BE%E9%A6%86" target="_blank" rel="noopener">去哪儿</a>
         </div>
       </article>
 
-      <!-- 4. 4居整套民宿 -->
-      <article class="card pad">
+      <!-- 4. 鼓楼畔 5 居小院 -->
+      <article class="card pad h-item" data-t="homestay">
         <div class="h-top">
           <div>
-            <span class="pill p-green">备选民宿 · 性价比最高</span>
-            <div class="h-name">【行止|调色盘】168㎡ 4 居室整套</div>
-            <div class="h-loc">洛龙区天鸿君邑 · 近龙门站 / 龙门石窟</div>
+            <span class="pill p-green">民宿 · 5 居室小院 · 一千多性价比</span>
+            <div class="h-name">鼓楼畔民宿（洛邑古城 5 房小院）</div>
+            <div class="h-loc">老城区鼓楼旁 · 步行洛邑古城 / 丽景门 / 十字街</div>
           </div>
-          <div class="score">4室2卫</div>
+          <div class="score">5间整院</div>
         </div>
-        <div class="price"><b>参考：</b>整套约 ¥1000/晚（人均约 ¥143，元旦以实时价为准）<div class="muted">4 卧 6 床 + 大客厅；短板是仅 2 个卫生间需错峰</div></div>
+        <div class="price"><b>参考：</b>全院共 5 间房，整包约 ¥1000+/晚（元旦以携程实时价为准）<div class="muted">7 人住 4–5 间很宽敞，步行做妆造、拍夜景、吃夜宵最省腿</div></div>
         <div class="tags">
-          <span class="tag">🏠 168㎡整租</span>
-          <span class="tag">🛏 4卧6床</span>
-          <span class="tag">🌬 新风落地窗</span>
-          <span class="tag">💰 省预算</span>
+          <span class="tag">🏡 5房独立小院</span>
+          <span class="tag">🚶 步行洛邑古城</span>
+          <span class="tag">🚐 接送站</span>
+          <span class="tag">💰 性价比高</span>
         </div>
         <div class="btns">
-          <a class="btn b-ctrip" href="https://www.muniao.com/room/2096447.html" target="_blank" rel="noopener">木鸟直达</a>
-          <a class="btn b-qunar" href="https://hotel.qunar.com/cn/luoyang/?q=%E6%B4%9B%E9%BE%99%E5%8C%BA%20%E5%9B%9B%E5%B1%85%E5%AE%A4%E6%B0%91%E5%AE%BF" target="_blank" rel="noopener">去哪儿搜4居</a>
-          <a class="btn b-fliggy" href="https://h5.m.taobao.com/trip/hotel/searchlist/index.html?keyword=%E6%B4%9B%E9%98%B3%E6%B4%9B%E9%BE%99%E5%8C%BA%E5%9B%9B%E5%B1%85%E5%AE%A4" target="_blank" rel="noopener">飞猪搜4居</a>
+          <a class="btn b-ctrip" href="https://m.ctrip.com/html5/hotel/hoteldetail/135265521.html" target="_blank" rel="noopener">携程直达</a>
+          <a class="btn b-qunar" href="https://hotel.qunar.com/cn/luoyang/?q=%E9%BC%93%E6%A5%BC%E7%95%94%E6%B0%91%E5%AE%BF%20%E6%B4%9B%E9%98%B3" target="_blank" rel="noopener">去哪儿</a>
+          <a class="btn b-fliggy" href="https://h5.m.taobao.com/trip/hotel/searchlist/index.html?keyword=%E6%B4%9B%E9%98%B3%E9%BC%93%E6%A5%BC%E7%95%94%E6%B0%91%E5%AE%BF" target="_blank" rel="noopener">飞猪</a>
+        </div>
+      </article>
+
+      <!-- 5. 花筑奢·香山别院 -->
+      <article class="card pad h-item" data-t="homestay">
+        <div class="h-top">
+          <div>
+            <span class="pill p-orange">民宿 · 2025新开 4.9分私汤</span>
+            <div class="h-name">花筑奢·香山别院设计师私汤民宿</div>
+            <div class="h-loc">洛龙区龙门古街 · 步行 5–10min 到龙门石窟</div>
+          </div>
+          <div class="score">4.9分</div>
+        </div>
+        <div class="price"><b>参考：</b>日常 ¥375–800/间（节假日上浮），订同院 4 间<div class="muted">公区带免费棋牌室+茶室，早餐和下午茶口碑很好</div></div>
+        <div class="tags">
+          <span class="tag">♨️ 私汤入户</span>
+          <span class="tag">🀄 免费棋牌室</span>
+          <span class="tag">🍵 免费茶室/下午茶</span>
+          <span class="tag">⚡ 免费停车+充电</span>
+        </div>
+        <div class="btns">
+          <a class="btn b-ctrip" href="https://m.ctrip.com/html5/hotel/hoteldetail/127933051.html" target="_blank" rel="noopener">携程直达</a>
+          <a class="btn b-qunar" href="https://hotel.qunar.com/cn/luoyang/?q=%E8%8A%B1%E7%AD%91%E5%A5%A2%E9%A6%99%E5%B1%B1%E5%88%AB%E9%99%A2%E6%B4%9B%E9%98%B3" target="_blank" rel="noopener">去哪儿</a>
+          <a class="btn b-fliggy" href="https://h5.m.taobao.com/trip/hotel/searchlist/index.html?keyword=%E8%8A%B1%E7%AD%91%E5%A5%A2%E9%A6%99%E5%B1%B1%E5%88%AB%E9%99%A2%E6%B4%9B%E9%98%B3" target="_blank" rel="noopener">飞猪</a>
+        </div>
+      </article>
+
+      <!-- 6. 洛之神四合院 -->
+      <article class="card pad h-item" data-t="homestay">
+        <div class="h-top">
+          <div>
+            <span class="pill p-blue">民宿 · 中式四合院 · 免费棋牌室</span>
+            <div class="h-name">洛阳洛之神四合院民宿（河洛古城店）</div>
+            <div class="h-loc">河洛古城 · 二广高速口 & 地铁站 · 近白马寺</div>
+          </div>
+          <div class="score">四合院</div>
+        </div>
+        <div class="price"><b>订法：</b>3 房别墅 + 1 间庭院大床房（或整院 5 居，约 ¥1000+）<div class="muted">单订 3 房不够，多加 1 间大床房即可凑齐 4 卧</div></div>
+        <div class="tags">
+          <span class="tag">🀄 免费棋牌室</span>
+          <span class="tag">🏮 明清四合院</span>
+          <span class="tag">🍢 免费烧烤</span>
+          <span class="tag">🚗 免费停车</span>
+        </div>
+        <div class="btns">
+          <a class="btn b-ctrip" href="https://m.ctrip.com/html5/hotel/hoteldetail/77009632.html" target="_blank" rel="noopener">携程直达</a>
+          <a class="btn b-qunar" href="https://hotel.qunar.com/cn/luoyang/?q=%E6%B4%9B%E9%98%B3%E6%B4%9B%E4%B9%8B%E7%A5%9E%E5%9B%9B%E5%90%88%E9%99%A2%E6%B0%91%E5%AE%BF" target="_blank" rel="noopener">去哪儿</a>
+          <a class="btn b-fliggy" href="https://h5.m.taobao.com/trip/hotel/searchlist/index.html?keyword=%E6%B4%9B%E9%98%B3%E6%B4%9B%E4%B9%8B%E7%A5%9E%E5%9B%9B%E5%90%88%E9%99%A2%E6%B0%91%E5%AE%BF" target="_blank" rel="noopener">飞猪</a>
         </div>
       </article>
     </section>
@@ -547,9 +610,9 @@
       <div class="sec-t">出发前 4 件必做</div>
       <div class="card pad">
         <ul class="kv">
-          <li><span>1. 锁房</span><span>选定酒店后尽早订可免费取消房型。</span></li>
+          <li><span>1. 锁房</span><span>选定后尽早订可免费取消房型。</span></li>
           <li><span>2. 预约</span><span>洛邑古城（免费）、龙门石窟、白马寺、洛阳博物馆均需提前线上预约。</span></li>
-          <li><span>3. 订局</span><span>提前约好 1 号 17:30 汉服妆造、2 号 13:00 的 7 人剧本杀和晚上 KTV。</span></li>
+          <li><span>3. 订局</span><span>提前约好 1 号汉服妆造（市区组可约白天）、2 号 13:00 的 7 人剧本杀和晚上 KTV。</span></li>
           <li><span>4. 保暖</span><span>伏牛山比市区低 8–10°C，滑雪备好手套/护具/面罩，车上带套轻便衣服换汉服。</span></li>
         </ul>
       </div>
@@ -571,21 +634,28 @@
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }));
 
+    const chips = document.querySelectorAll('.chip');
+    const items = document.querySelectorAll('.h-item');
+    chips.forEach(c => c.addEventListener('click', () => {
+      chips.forEach(x => x.classList.remove('active'));
+      c.classList.add('active');
+      const f = c.dataset.f;
+      items.forEach(el => el.style.display = (f === 'all' || el.dataset.t === f) ? 'block' : 'none');
+    }));
+
     function copyText() {
       const t = `【洛阳元旦 3 日游 · 7 人 4 房】\n` +
         `房1：王博涵&弯弯｜房2：靳宏&Mino｜房3：乔畅&赵赵｜房4：马嘉良\n\n` +
         `📅 行程：\n` +
         `• 12.31 晚：到洛阳入住，打牌跨年\n` +
-        `• 1.1 白天：滑雪（王博涵必去，马嘉良/乔畅/赵赵自选）｜市区逛（弯弯、靳宏&Mino，弯弯可自行分开逛）\n` +
-        `• 1.1 晚：17:30 汇合汉服妆造 → 洛邑古城夜景灯光秀 + 夜宵\n` +
+        `• 1.1 白天：滑雪（王博涵必去，马嘉良/乔畅/赵赵自选）｜市区逛+白天就能做汉服妆造（弯弯、靳宏&Mino，弯弯可自行分开逛）\n` +
+        `• 1.1 晚：17:30 滑雪组汇合补妆造 → 洛邑古城夜景灯光秀 + 夜宵\n` +
         `• 1.2 上午：龙门石窟（王博涵&弯弯必去，其余自选）｜白马寺（其余自选）\n` +
         `• 1.2 下午&晚：12:00 午饭 → 13:00-20:00 7人剧本杀 → 聚餐 + KTV\n` +
         `• 1.3 上午：睡懒觉喝汤返程\n\n` +
-        `🏨 住宿 4 选 1（大家看看偏好哪家 + 报一下 1 号滑不滑雪、2 号去哪）：\n` +
-        `1）洛阳融阙·希尔顿（2026新开，1双卧复式+2大床）\n` +
-        `2）洛阳万豪（开元湖畔，1豪华套房+3大床，最稳）\n` +
-        `3）洛阳东山宾馆（龙门石窟旁4房温泉独栋，需电询价）\n` +
-        `4）洛龙区 168㎡ 4室2卫整套民宿（性价比最高）\n\n` +
+        `🏨 住宿 6 选 1（每家网页里都有携程直达链接）：\n` +
+        `【酒店】1.融阙·希尔顿（双卧复式+2大床）｜2.洛阳万豪（套房+3大床）｜3.东山宾馆（4房温泉独栋）\n` +
+        `【民宿】4.鼓楼畔5房小院（步行洛邑古城，一千多）｜5.花筑奢·香山别院（4.9分私汤+棋牌室）｜6.洛之神四合院（3房别墅+1大床或5居整院）\n\n` +
         `详情页：${location.href}`;
       (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject())
         .then(toast)
